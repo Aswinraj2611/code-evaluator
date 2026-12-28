@@ -1,0 +1,78 @@
+{
+ "title": "HumanEval/117: select_words",
+ "function": "select_words",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    "Mary had a little lamb",
+    4
+   ],
+   "expected": [
+    "little"
+   ]
+  },
+  {
+   "name": "test 2",
+   "args": [
+    "Mary had a little lamb",
+    3
+   ],
+   "expected": [
+    "Mary",
+    "lamb"
+   ]
+  },
+  {
+   "name": "test 3",
+   "args": [
+    "simple white space",
+    2
+   ],
+   "expected": []
+  },
+  {
+   "name": "test 4",
+   "args": [
+    "Hello world",
+    4
+   ],
+   "expected": [
+    "world"
+   ]
+  },
+  {
+   "name": "test 5",
+   "args": [
+    "Uncle sam",
+    3
+   ],
+   "expected": [
+    "Uncle"
+   ]
+  },
+  {
+   "name": "test 6",
+   "args": [
+    "",
+    4
+   ],
+   "expected": []
+  },
+  {
+   "name": "test 7",
+   "args": [
+    "a b c d e f",
+    1
+   ],
+   "expected": [
+    "b",
+    "c",
+    "d",
+    "f"
+   ]
+  }
+ ],
+ "reference": "\ndef select_words(s, n):\n    \"\"\"Given a string s and a natural number n, you have been tasked to implement \n    a function that returns a list of all words from string s that contain exactly \n    n consonants, in order these words appear in the string s.\n    If the string s is empty then the function should return an empty list.\n    Note: you may assume the input string contains only letters and spaces.\n    Examples:\n    select_words(\"Mary had a little lamb\", 4) ==> [\"little\"]\n    select_words(\"Mary had a little lamb\", 3) ==> [\"Mary\", \"lamb\"]\n    select_words(\"simple white space\", 2) ==> []\n    select_words(\"Hello world\", 4) ==> [\"world\"]\n    select_words(\"Uncle sam\", 3) ==> [\"Uncle\"]\n    \"\"\"\n    result = []\n    for word in s.split():\n        n_consonants = 0\n        for i in range(0, len(word)):\n            if word[i].lower() not in [\"a\",\"e\",\"i\",\"o\",\"u\"]:\n                n_consonants += 1 \n        if n_consonants == n:\n            result.append(word)\n    return result\n\n"
+}

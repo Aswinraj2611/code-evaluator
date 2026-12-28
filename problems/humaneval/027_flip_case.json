@@ -1,0 +1,29 @@
+{
+ "title": "HumanEval/27: flip_case",
+ "function": "flip_case",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    ""
+   ],
+   "expected": ""
+  },
+  {
+   "name": "test 2",
+   "args": [
+    "Hello!"
+   ],
+   "expected": "hELLO!"
+  },
+  {
+   "name": "test 3",
+   "args": [
+    "These violent delights have violent ends"
+   ],
+   "expected": "tHESE VIOLENT DELIGHTS HAVE VIOLENT ENDS"
+  }
+ ],
+ "reference": "\n\ndef flip_case(string: str) -> str:\n    \"\"\" For a given string, flip lowercase characters to uppercase and uppercase to lowercase.\n    >>> flip_case('Hello')\n    'hELLO'\n    \"\"\"\n    return string.swapcase()\n"
+}

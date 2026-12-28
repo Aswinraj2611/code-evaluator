@@ -1,0 +1,107 @@
+{
+ "title": "HumanEval/112: reverse_delete",
+ "function": "reverse_delete",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    "abcde",
+    "ae"
+   ],
+   "expected": [
+    "bcd",
+    false
+   ]
+  },
+  {
+   "name": "test 2",
+   "args": [
+    "abcdef",
+    "b"
+   ],
+   "expected": [
+    "acdef",
+    false
+   ]
+  },
+  {
+   "name": "test 3",
+   "args": [
+    "abcdedcba",
+    "ab"
+   ],
+   "expected": [
+    "cdedc",
+    true
+   ]
+  },
+  {
+   "name": "test 4",
+   "args": [
+    "dwik",
+    "w"
+   ],
+   "expected": [
+    "dik",
+    false
+   ]
+  },
+  {
+   "name": "test 5",
+   "args": [
+    "a",
+    "a"
+   ],
+   "expected": [
+    "",
+    true
+   ]
+  },
+  {
+   "name": "test 6",
+   "args": [
+    "abcdedcba",
+    ""
+   ],
+   "expected": [
+    "abcdedcba",
+    true
+   ]
+  },
+  {
+   "name": "test 7",
+   "args": [
+    "abcdedcba",
+    "v"
+   ],
+   "expected": [
+    "abcdedcba",
+    true
+   ]
+  },
+  {
+   "name": "test 8",
+   "args": [
+    "vabba",
+    "v"
+   ],
+   "expected": [
+    "abba",
+    true
+   ]
+  },
+  {
+   "name": "test 9",
+   "args": [
+    "mamma",
+    "mia"
+   ],
+   "expected": [
+    "",
+    true
+   ]
+  }
+ ],
+ "reference": "\ndef reverse_delete(s,c):\n    \"\"\"Task\n    We are given two strings s and c, you have to deleted all the characters in s that are equal to any character in c\n    then check if the result string is palindrome.\n    A string is called palindrome if it reads the same backward as forward.\n    You should return a tuple containing the result string and True/False for the check.\n    Example\n    For s = \"abcde\", c = \"ae\", the result should be ('bcd',False)\n    For s = \"abcdef\", c = \"b\"  the result should be ('acdef',False)\n    For s = \"abcdedcba\", c = \"ab\", the result should be ('cdedc',True)\n    \"\"\"\n    s = ''.join([char for char in s if char not in c])\n    return (s,s[::-1] == s)\n"
+}

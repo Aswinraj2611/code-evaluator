@@ -1,0 +1,40 @@
+{
+ "title": "HumanEval/14: all_prefixes",
+ "function": "all_prefixes",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    ""
+   ],
+   "expected": []
+  },
+  {
+   "name": "test 2",
+   "args": [
+    "asdfgh"
+   ],
+   "expected": [
+    "a",
+    "as",
+    "asd",
+    "asdf",
+    "asdfg",
+    "asdfgh"
+   ]
+  },
+  {
+   "name": "test 3",
+   "args": [
+    "WWW"
+   ],
+   "expected": [
+    "W",
+    "WW",
+    "WWW"
+   ]
+  }
+ ],
+ "reference": "from typing import List\n\n\ndef all_prefixes(string: str) -> List[str]:\n    \"\"\" Return list of all prefixes from shortest to longest of the input string\n    >>> all_prefixes('abc')\n    ['a', 'ab', 'abc']\n    \"\"\"\n    result = []\n\n    for i in range(len(string)):\n        result.append(string[:i+1])\n    return result\n"
+}

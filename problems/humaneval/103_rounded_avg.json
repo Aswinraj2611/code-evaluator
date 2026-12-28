@@ -1,0 +1,104 @@
+{
+ "title": "HumanEval/103: rounded_avg",
+ "function": "rounded_avg",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    1,
+    5
+   ],
+   "expected": "0b11"
+  },
+  {
+   "name": "test 2",
+   "args": [
+    7,
+    13
+   ],
+   "expected": "0b1010"
+  },
+  {
+   "name": "test 3",
+   "args": [
+    964,
+    977
+   ],
+   "expected": "0b1111001010"
+  },
+  {
+   "name": "test 4",
+   "args": [
+    996,
+    997
+   ],
+   "expected": "0b1111100100"
+  },
+  {
+   "name": "test 5",
+   "args": [
+    560,
+    851
+   ],
+   "expected": "0b1011000010"
+  },
+  {
+   "name": "test 6",
+   "args": [
+    185,
+    546
+   ],
+   "expected": "0b101101110"
+  },
+  {
+   "name": "test 7",
+   "args": [
+    362,
+    496
+   ],
+   "expected": "0b110101101"
+  },
+  {
+   "name": "test 8",
+   "args": [
+    350,
+    902
+   ],
+   "expected": "0b1001110010"
+  },
+  {
+   "name": "test 9",
+   "args": [
+    197,
+    233
+   ],
+   "expected": "0b11010111"
+  },
+  {
+   "name": "test 10",
+   "args": [
+    7,
+    5
+   ],
+   "expected": -1
+  },
+  {
+   "name": "test 11",
+   "args": [
+    5,
+    1
+   ],
+   "expected": -1
+  },
+  {
+   "name": "test 12",
+   "args": [
+    5,
+    5
+   ],
+   "expected": "0b101"
+  }
+ ],
+ "reference": "\ndef rounded_avg(n, m):\n    \"\"\"You are given two positive integers n and m, and your task is to compute the\n    average of the integers from n through m (including n and m). \n    Round the answer to the nearest integer and convert that to binary.\n    If n is greater than m, return -1.\n    Example:\n    rounded_avg(1, 5) => \"0b11\"\n    rounded_avg(7, 5) => -1\n    rounded_avg(10, 20) => \"0b1111\"\n    rounded_avg(20, 33) => \"0b11010\"\n    \"\"\"\n    if m < n:\n        return -1\n    summation = 0\n    for i in range(n, m+1):\n        summation += i\n    return bin(round(summation/(m - n + 1)))\n"
+}

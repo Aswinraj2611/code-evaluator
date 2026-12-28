@@ -1,0 +1,72 @@
+{
+ "title": "HumanEval/97: multiply",
+ "function": "multiply",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    148,
+    412
+   ],
+   "expected": 16
+  },
+  {
+   "name": "test 2",
+   "args": [
+    19,
+    28
+   ],
+   "expected": 72
+  },
+  {
+   "name": "test 3",
+   "args": [
+    2020,
+    1851
+   ],
+   "expected": 0
+  },
+  {
+   "name": "test 4",
+   "args": [
+    14,
+    -15
+   ],
+   "expected": 20
+  },
+  {
+   "name": "test 5",
+   "args": [
+    76,
+    67
+   ],
+   "expected": 42
+  },
+  {
+   "name": "test 6",
+   "args": [
+    17,
+    27
+   ],
+   "expected": 49
+  },
+  {
+   "name": "test 7",
+   "args": [
+    0,
+    1
+   ],
+   "expected": 0
+  },
+  {
+   "name": "test 8",
+   "args": [
+    0,
+    0
+   ],
+   "expected": 0
+  }
+ ],
+ "reference": "\ndef multiply(a, b):\n    \"\"\"Complete the function that takes two integers and returns \n    the product of their unit digits.\n    Assume the input is always valid.\n    Examples:\n    multiply(148, 412) should return 16.\n    multiply(19, 28) should return 72.\n    multiply(2020, 1851) should return 0.\n    multiply(14,-15) should return 20.\n    \"\"\"\n    return abs(a % 10) * abs(b % 10)\n"
+}

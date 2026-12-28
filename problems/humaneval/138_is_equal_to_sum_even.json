@@ -1,0 +1,64 @@
+{
+ "title": "HumanEval/138: is_equal_to_sum_even",
+ "function": "is_equal_to_sum_even",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    4
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 2",
+   "args": [
+    6
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 3",
+   "args": [
+    8
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 4",
+   "args": [
+    10
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 5",
+   "args": [
+    11
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 6",
+   "args": [
+    12
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 7",
+   "args": [
+    13
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 8",
+   "args": [
+    16
+   ],
+   "expected": true
+  }
+ ],
+ "reference": "\ndef is_equal_to_sum_even(n):\n    \"\"\"Evaluate whether the given number n can be written as the sum of exactly 4 positive even numbers\n    Example\n    is_equal_to_sum_even(4) == False\n    is_equal_to_sum_even(6) == False\n    is_equal_to_sum_even(8) == True\n    \"\"\"\n    return n%2 == 0 and n >= 8\n"
+}

@@ -1,0 +1,120 @@
+{
+ "title": "HumanEval/82: prime_length",
+ "function": "prime_length",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    "Hello"
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 2",
+   "args": [
+    "abcdcba"
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 3",
+   "args": [
+    "kittens"
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 4",
+   "args": [
+    "orange"
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 5",
+   "args": [
+    "wow"
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 6",
+   "args": [
+    "world"
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 7",
+   "args": [
+    "MadaM"
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 8",
+   "args": [
+    "Wow"
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 9",
+   "args": [
+    ""
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 10",
+   "args": [
+    "HI"
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 11",
+   "args": [
+    "go"
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 12",
+   "args": [
+    "gogo"
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 13",
+   "args": [
+    "aaaaaaaaaaaaaaa"
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 14",
+   "args": [
+    "Madam"
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 15",
+   "args": [
+    "M"
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 16",
+   "args": [
+    "0"
+   ],
+   "expected": false
+  }
+ ],
+ "reference": "\ndef prime_length(string):\n    \"\"\"Write a function that takes a string and returns True if the string\n    length is a prime number or False otherwise\n    Examples\n    prime_length('Hello') == True\n    prime_length('abcdcba') == True\n    prime_length('kittens') == True\n    prime_length('orange') == False\n    \"\"\"\n    l = len(string)\n    if l == 0 or l == 1:\n        return False\n    for i in range(2, l):\n        if l % i == 0:\n            return False\n    return True\n"
+}

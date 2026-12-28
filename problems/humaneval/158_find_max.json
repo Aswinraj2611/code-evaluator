@@ -1,0 +1,121 @@
+{
+ "title": "HumanEval/158: find_max",
+ "function": "find_max",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    [
+     "name",
+     "of",
+     "string"
+    ]
+   ],
+   "expected": "string"
+  },
+  {
+   "name": "test 2",
+   "args": [
+    [
+     "name",
+     "enam",
+     "game"
+    ]
+   ],
+   "expected": "enam"
+  },
+  {
+   "name": "test 3",
+   "args": [
+    [
+     "aaaaaaa",
+     "bb",
+     "cc"
+    ]
+   ],
+   "expected": "aaaaaaa"
+  },
+  {
+   "name": "test 4",
+   "args": [
+    [
+     "abc",
+     "cba"
+    ]
+   ],
+   "expected": "abc"
+  },
+  {
+   "name": "test 5",
+   "args": [
+    [
+     "play",
+     "this",
+     "game",
+     "of",
+     "footbott"
+    ]
+   ],
+   "expected": "footbott"
+  },
+  {
+   "name": "test 6",
+   "args": [
+    [
+     "we",
+     "are",
+     "gonna",
+     "rock"
+    ]
+   ],
+   "expected": "gonna"
+  },
+  {
+   "name": "test 7",
+   "args": [
+    [
+     "we",
+     "are",
+     "a",
+     "mad",
+     "nation"
+    ]
+   ],
+   "expected": "nation"
+  },
+  {
+   "name": "test 8",
+   "args": [
+    [
+     "this",
+     "is",
+     "a",
+     "prrk"
+    ]
+   ],
+   "expected": "this"
+  },
+  {
+   "name": "test 9",
+   "args": [
+    [
+     "b"
+    ]
+   ],
+   "expected": "b"
+  },
+  {
+   "name": "test 10",
+   "args": [
+    [
+     "play",
+     "play",
+     "play"
+    ]
+   ],
+   "expected": "play"
+  }
+ ],
+ "reference": "\ndef find_max(words):\n    \"\"\"Write a function that accepts a list of strings.\n    The list contains different words. Return the word with maximum number\n    of unique characters. If multiple strings have maximum number of unique\n    characters, return the one which comes first in lexicographical order.\n\n    find_max([\"name\", \"of\", \"string\"]) == \"string\"\n    find_max([\"name\", \"enam\", \"game\"]) == \"enam\"\n    find_max([\"aaaaaaa\", \"bb\" ,\"cc\"]) == \"\"aaaaaaa\"\n    \"\"\"\n    return sorted(words, key = lambda x: (-len(set(x)), x))[0]\n"
+}

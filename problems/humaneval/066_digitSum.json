@@ -1,0 +1,64 @@
+{
+ "title": "HumanEval/66: digitSum",
+ "function": "digitSum",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    ""
+   ],
+   "expected": 0
+  },
+  {
+   "name": "test 2",
+   "args": [
+    "abAB"
+   ],
+   "expected": 131
+  },
+  {
+   "name": "test 3",
+   "args": [
+    "abcCd"
+   ],
+   "expected": 67
+  },
+  {
+   "name": "test 4",
+   "args": [
+    "helloE"
+   ],
+   "expected": 69
+  },
+  {
+   "name": "test 5",
+   "args": [
+    "woArBld"
+   ],
+   "expected": 131
+  },
+  {
+   "name": "test 6",
+   "args": [
+    "aAaaaXa"
+   ],
+   "expected": 153
+  },
+  {
+   "name": "test 7",
+   "args": [
+    " How are yOu?"
+   ],
+   "expected": 151
+  },
+  {
+   "name": "test 8",
+   "args": [
+    "You arE Very Smart"
+   ],
+   "expected": 327
+  }
+ ],
+ "reference": "\ndef digitSum(s):\n    \"\"\"Task\n    Write a function that takes a string as input and returns the sum of the upper characters only'\n    ASCII codes.\n\n    Examples:\n        digitSum(\"\") => 0\n        digitSum(\"abAB\") => 131\n        digitSum(\"abcCd\") => 67\n        digitSum(\"helloE\") => 69\n        digitSum(\"woArBld\") => 131\n        digitSum(\"aAaaaXa\") => 153\n    \"\"\"\n    if s == \"\": return 0\n    return sum(ord(char) if char.isupper() else 0 for char in s)\n"
+}

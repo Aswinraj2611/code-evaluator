@@ -1,0 +1,64 @@
+{
+ "title": "HumanEval/36: fizz_buzz",
+ "function": "fizz_buzz",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    50
+   ],
+   "expected": 0
+  },
+  {
+   "name": "test 2",
+   "args": [
+    78
+   ],
+   "expected": 2
+  },
+  {
+   "name": "test 3",
+   "args": [
+    79
+   ],
+   "expected": 3
+  },
+  {
+   "name": "test 4",
+   "args": [
+    100
+   ],
+   "expected": 3
+  },
+  {
+   "name": "test 5",
+   "args": [
+    200
+   ],
+   "expected": 6
+  },
+  {
+   "name": "test 6",
+   "args": [
+    4000
+   ],
+   "expected": 192
+  },
+  {
+   "name": "test 7",
+   "args": [
+    10000
+   ],
+   "expected": 639
+  },
+  {
+   "name": "test 8",
+   "args": [
+    100000
+   ],
+   "expected": 8026
+  }
+ ],
+ "reference": "\n\ndef fizz_buzz(n: int):\n    \"\"\"Return the number of times the digit 7 appears in integers less than n which are divisible by 11 or 13.\n    >>> fizz_buzz(50)\n    0\n    >>> fizz_buzz(78)\n    2\n    >>> fizz_buzz(79)\n    3\n    \"\"\"\n    ns = []\n    for i in range(n):\n        if i % 11 == 0 or i % 13 == 0:\n            ns.append(i)\n    s = ''.join(list(map(str, ns)))\n    ans = 0\n    for c in s:\n        ans += (c == '7')\n    return ans\n"
+}

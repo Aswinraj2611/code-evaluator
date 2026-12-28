@@ -1,0 +1,72 @@
+{
+ "title": "HumanEval/102: choose_num",
+ "function": "choose_num",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    12,
+    15
+   ],
+   "expected": 14
+  },
+  {
+   "name": "test 2",
+   "args": [
+    13,
+    12
+   ],
+   "expected": -1
+  },
+  {
+   "name": "test 3",
+   "args": [
+    33,
+    12354
+   ],
+   "expected": 12354
+  },
+  {
+   "name": "test 4",
+   "args": [
+    5234,
+    5233
+   ],
+   "expected": -1
+  },
+  {
+   "name": "test 5",
+   "args": [
+    6,
+    29
+   ],
+   "expected": 28
+  },
+  {
+   "name": "test 6",
+   "args": [
+    27,
+    10
+   ],
+   "expected": -1
+  },
+  {
+   "name": "test 7",
+   "args": [
+    7,
+    7
+   ],
+   "expected": -1
+  },
+  {
+   "name": "test 8",
+   "args": [
+    546,
+    546
+   ],
+   "expected": 546
+  }
+ ],
+ "reference": "\ndef choose_num(x, y):\n    \"\"\"This function takes two positive numbers x and y and returns the\n    biggest even integer number that is in the range [x, y] inclusive. If \n    there's no such number, then the function should return -1.\n\n    For example:\n    choose_num(12, 15) = 14\n    choose_num(13, 12) = -1\n    \"\"\"\n    if x > y:\n        return -1\n    if y % 2 == 0:\n        return y\n    if x == y:\n        return -1\n    return y - 1\n"
+}

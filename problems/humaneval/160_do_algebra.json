@@ -1,0 +1,57 @@
+{
+ "title": "HumanEval/160: do_algebra",
+ "function": "do_algebra",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    [
+     "**",
+     "*",
+     "+"
+    ],
+    [
+     2,
+     3,
+     4,
+     5
+    ]
+   ],
+   "expected": 37
+  },
+  {
+   "name": "test 2",
+   "args": [
+    [
+     "+",
+     "*",
+     "-"
+    ],
+    [
+     2,
+     3,
+     4,
+     5
+    ]
+   ],
+   "expected": 9
+  },
+  {
+   "name": "test 3",
+   "args": [
+    [
+     "//",
+     "*"
+    ],
+    [
+     7,
+     3,
+     4
+    ]
+   ],
+   "expected": 8
+  }
+ ],
+ "reference": "\ndef do_algebra(operator, operand):\n    \"\"\"\n    Given two lists operator, and operand. The first list has basic algebra operations, and \n    the second list is a list of integers. Use the two given lists to build the algebric \n    expression and return the evaluation of this expression.\n\n    The basic algebra operations:\n    Addition ( + ) \n    Subtraction ( - ) \n    Multiplication ( * ) \n    Floor division ( // ) \n    Exponentiation ( ** ) \n\n    Example:\n    operator['+', '*', '-']\n    array = [2, 3, 4, 5]\n    result = 2 + 3 * 4 - 5\n    => result = 9\n\n    Note:\n        The length of operator list is equal to the length of operand list minus one.\n        Operand is a list of of non-negative integers.\n        Operator list has at least one operator, and operand list has at least two operands.\n\n    \"\"\"\n    expression = str(operand[0])\n    for oprt, oprn in zip(operator, operand[1:]):\n        expression+= oprt + str(oprn)\n    return eval(expression)\n"
+}

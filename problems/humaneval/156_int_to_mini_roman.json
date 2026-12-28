@@ -1,0 +1,106 @@
+{
+ "title": "HumanEval/156: int_to_mini_roman",
+ "function": "int_to_mini_roman",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    19
+   ],
+   "expected": "xix"
+  },
+  {
+   "name": "test 2",
+   "args": [
+    152
+   ],
+   "expected": "clii"
+  },
+  {
+   "name": "test 3",
+   "args": [
+    251
+   ],
+   "expected": "ccli"
+  },
+  {
+   "name": "test 4",
+   "args": [
+    426
+   ],
+   "expected": "cdxxvi"
+  },
+  {
+   "name": "test 5",
+   "args": [
+    500
+   ],
+   "expected": "d"
+  },
+  {
+   "name": "test 6",
+   "args": [
+    1
+   ],
+   "expected": "i"
+  },
+  {
+   "name": "test 7",
+   "args": [
+    4
+   ],
+   "expected": "iv"
+  },
+  {
+   "name": "test 8",
+   "args": [
+    43
+   ],
+   "expected": "xliii"
+  },
+  {
+   "name": "test 9",
+   "args": [
+    90
+   ],
+   "expected": "xc"
+  },
+  {
+   "name": "test 10",
+   "args": [
+    94
+   ],
+   "expected": "xciv"
+  },
+  {
+   "name": "test 11",
+   "args": [
+    532
+   ],
+   "expected": "dxxxii"
+  },
+  {
+   "name": "test 12",
+   "args": [
+    900
+   ],
+   "expected": "cm"
+  },
+  {
+   "name": "test 13",
+   "args": [
+    994
+   ],
+   "expected": "cmxciv"
+  },
+  {
+   "name": "test 14",
+   "args": [
+    1000
+   ],
+   "expected": "m"
+  }
+ ],
+ "reference": "\ndef int_to_mini_roman(number):\n    \"\"\"\n    Given a positive integer, obtain its roman numeral equivalent as a string,\n    and return it in lowercase.\n    Restrictions: 1 <= num <= 1000\n\n    Examples:\n    >>> int_to_mini_roman(19) == 'xix'\n    >>> int_to_mini_roman(152) == 'clii'\n    >>> int_to_mini_roman(426) == 'cdxxvi'\n    \"\"\"\n    num = [1, 4, 5, 9, 10, 40, 50, 90,  \n           100, 400, 500, 900, 1000] \n    sym = [\"I\", \"IV\", \"V\", \"IX\", \"X\", \"XL\",  \n           \"L\", \"XC\", \"C\", \"CD\", \"D\", \"CM\", \"M\"] \n    i = 12\n    res = ''\n    while number: \n        div = number // num[i] \n        number %= num[i] \n        while div: \n            res += sym[i] \n            div -= 1\n        i -= 1\n    return res.lower()\n"
+}

@@ -1,0 +1,76 @@
+{
+ "title": "HumanEval/90: next_smallest",
+ "function": "next_smallest",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   ],
+   "expected": 2
+  },
+  {
+   "name": "test 2",
+   "args": [
+    [
+     5,
+     1,
+     4,
+     3,
+     2
+    ]
+   ],
+   "expected": 2
+  },
+  {
+   "name": "test 3",
+   "args": [
+    []
+   ],
+   "expected": null
+  },
+  {
+   "name": "test 4",
+   "args": [
+    [
+     1,
+     1
+    ]
+   ],
+   "expected": null
+  },
+  {
+   "name": "test 5",
+   "args": [
+    [
+     1,
+     1,
+     1,
+     1,
+     0
+    ]
+   ],
+   "expected": 1
+  },
+  {
+   "name": "test 6",
+   "args": [
+    [
+     -35,
+     34,
+     12,
+     -45
+    ]
+   ],
+   "expected": -35
+  }
+ ],
+ "reference": "\ndef next_smallest(lst):\n    \"\"\"\n    You are given a list of integers.\n    Write a function next_smallest() that returns the 2nd smallest element of the list.\n    Return None if there is no such element.\n    \n    next_smallest([1, 2, 3, 4, 5]) == 2\n    next_smallest([5, 1, 4, 3, 2]) == 2\n    next_smallest([]) == None\n    next_smallest([1, 1]) == None\n    \"\"\"\n    lst = sorted(set(lst))\n    return None if len(lst) < 2 else lst[1]\n"
+}

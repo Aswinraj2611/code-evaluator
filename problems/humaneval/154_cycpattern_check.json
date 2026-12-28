@@ -1,0 +1,56 @@
+{
+ "title": "HumanEval/154: cycpattern_check",
+ "function": "cycpattern_check",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    "xyzw",
+    "xyw"
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 2",
+   "args": [
+    "yello",
+    "ell"
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 3",
+   "args": [
+    "whattup",
+    "ptut"
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 4",
+   "args": [
+    "efef",
+    "fee"
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 5",
+   "args": [
+    "abab",
+    "aabb"
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 6",
+   "args": [
+    "winemtt",
+    "tinem"
+   ],
+   "expected": true
+  }
+ ],
+ "reference": "\ndef cycpattern_check(a , b):\n    \"\"\"You are given 2 words. You need to return True if the second word or any of its rotations is a substring in the first word\n    cycpattern_check(\"abcd\",\"abd\") => False\n    cycpattern_check(\"hello\",\"ell\") => True\n    cycpattern_check(\"whassup\",\"psus\") => False\n    cycpattern_check(\"abab\",\"baa\") => True\n    cycpattern_check(\"efef\",\"eeff\") => False\n    cycpattern_check(\"himenss\",\"simen\") => True\n\n    \"\"\"\n    l = len(b)\n    pat = b + b\n    for i in range(len(a) - l + 1):\n        for j in range(l + 1):\n            if a[i:i+l] == pat[j:j+l]:\n                return True\n    return False\n"
+}

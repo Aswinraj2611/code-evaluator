@@ -1,0 +1,48 @@
+{
+ "title": "HumanEval/53: add",
+ "function": "add",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    0,
+    1
+   ],
+   "expected": 1
+  },
+  {
+   "name": "test 2",
+   "args": [
+    1,
+    0
+   ],
+   "expected": 1
+  },
+  {
+   "name": "test 3",
+   "args": [
+    2,
+    3
+   ],
+   "expected": 5
+  },
+  {
+   "name": "test 4",
+   "args": [
+    5,
+    7
+   ],
+   "expected": 12
+  },
+  {
+   "name": "test 5",
+   "args": [
+    7,
+    5
+   ],
+   "expected": 12
+  }
+ ],
+ "reference": "\n\ndef add(x: int, y: int):\n    \"\"\"Add two numbers x and y\n    >>> add(2, 3)\n    5\n    >>> add(5, 7)\n    12\n    \"\"\"\n    return x + y\n"
+}

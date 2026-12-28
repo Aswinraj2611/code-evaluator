@@ -1,0 +1,57 @@
+{
+ "title": "HumanEval/86: anti_shuffle",
+ "function": "anti_shuffle",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    "Hi"
+   ],
+   "expected": "Hi"
+  },
+  {
+   "name": "test 2",
+   "args": [
+    "hello"
+   ],
+   "expected": "ehllo"
+  },
+  {
+   "name": "test 3",
+   "args": [
+    "number"
+   ],
+   "expected": "bemnru"
+  },
+  {
+   "name": "test 4",
+   "args": [
+    "abcd"
+   ],
+   "expected": "abcd"
+  },
+  {
+   "name": "test 5",
+   "args": [
+    "Hello World!!!"
+   ],
+   "expected": "Hello !!!Wdlor"
+  },
+  {
+   "name": "test 6",
+   "args": [
+    ""
+   ],
+   "expected": ""
+  },
+  {
+   "name": "test 7",
+   "args": [
+    "Hi. My name is Mister Robot. How are you?"
+   ],
+   "expected": ".Hi My aemn is Meirst .Rboot How aer ?ouy"
+  }
+ ],
+ "reference": "\ndef anti_shuffle(s):\n    \"\"\"\n    Write a function that takes a string and returns an ordered version of it.\n    Ordered version of string, is a string where all words (separated by space)\n    are replaced by a new word where all the characters arranged in\n    ascending order based on ascii value.\n    Note: You should keep the order of words and blank spaces in the sentence.\n\n    For example:\n    anti_shuffle('Hi') returns 'Hi'\n    anti_shuffle('hello') returns 'ehllo'\n    anti_shuffle('Hello World!!!') returns 'Hello !!!Wdlor'\n    \"\"\"\n    return ' '.join([''.join(sorted(list(i))) for i in s.split(' ')])\n"
+}

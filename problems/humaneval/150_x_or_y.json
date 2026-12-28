@@ -1,0 +1,98 @@
+{
+ "title": "HumanEval/150: x_or_y",
+ "function": "x_or_y",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    7,
+    34,
+    12
+   ],
+   "expected": 34
+  },
+  {
+   "name": "test 2",
+   "args": [
+    15,
+    8,
+    5
+   ],
+   "expected": 5
+  },
+  {
+   "name": "test 3",
+   "args": [
+    3,
+    33,
+    5212
+   ],
+   "expected": 33
+  },
+  {
+   "name": "test 4",
+   "args": [
+    1259,
+    3,
+    52
+   ],
+   "expected": 3
+  },
+  {
+   "name": "test 5",
+   "args": [
+    7919,
+    -1,
+    12
+   ],
+   "expected": -1
+  },
+  {
+   "name": "test 6",
+   "args": [
+    3609,
+    1245,
+    583
+   ],
+   "expected": 583
+  },
+  {
+   "name": "test 7",
+   "args": [
+    91,
+    56,
+    129
+   ],
+   "expected": 129
+  },
+  {
+   "name": "test 8",
+   "args": [
+    6,
+    34,
+    1234
+   ],
+   "expected": 1234
+  },
+  {
+   "name": "test 9",
+   "args": [
+    1,
+    2,
+    0
+   ],
+   "expected": 0
+  },
+  {
+   "name": "test 10",
+   "args": [
+    2,
+    2,
+    0
+   ],
+   "expected": 2
+  }
+ ],
+ "reference": "\ndef x_or_y(n, x, y):\n    \"\"\"A simple program which should return the value of x if n is \n    a prime number and should return the value of y otherwise.\n\n    Examples:\n    for x_or_y(7, 34, 12) == 34\n    for x_or_y(15, 8, 5) == 5\n    \n    \"\"\"\n    if n == 1:\n        return y\n    for i in range(2, n):\n        if n % i == 0:\n            return y\n            break\n    else:\n        return x\n"
+}

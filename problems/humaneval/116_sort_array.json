@@ -1,0 +1,162 @@
+{
+ "title": "HumanEval/116: sort_array",
+ "function": "sort_array",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    [
+     1,
+     5,
+     2,
+     3,
+     4
+    ]
+   ],
+   "expected": [
+    1,
+    2,
+    4,
+    3,
+    5
+   ]
+  },
+  {
+   "name": "test 2",
+   "args": [
+    [
+     -2,
+     -3,
+     -4,
+     -5,
+     -6
+    ]
+   ],
+   "expected": [
+    -4,
+    -2,
+    -6,
+    -5,
+    -3
+   ]
+  },
+  {
+   "name": "test 3",
+   "args": [
+    [
+     1,
+     0,
+     2,
+     3,
+     4
+    ]
+   ],
+   "expected": [
+    0,
+    1,
+    2,
+    4,
+    3
+   ]
+  },
+  {
+   "name": "test 4",
+   "args": [
+    []
+   ],
+   "expected": []
+  },
+  {
+   "name": "test 5",
+   "args": [
+    [
+     2,
+     5,
+     77,
+     4,
+     5,
+     3,
+     5,
+     7,
+     2,
+     3,
+     4
+    ]
+   ],
+   "expected": [
+    2,
+    2,
+    4,
+    4,
+    3,
+    3,
+    5,
+    5,
+    5,
+    7,
+    77
+   ]
+  },
+  {
+   "name": "test 6",
+   "args": [
+    [
+     3,
+     6,
+     44,
+     12,
+     32,
+     5
+    ]
+   ],
+   "expected": [
+    32,
+    3,
+    5,
+    6,
+    12,
+    44
+   ]
+  },
+  {
+   "name": "test 7",
+   "args": [
+    [
+     2,
+     4,
+     8,
+     16,
+     32
+    ]
+   ],
+   "expected": [
+    2,
+    4,
+    8,
+    16,
+    32
+   ]
+  },
+  {
+   "name": "test 8",
+   "args": [
+    [
+     2,
+     4,
+     8,
+     16,
+     32
+    ]
+   ],
+   "expected": [
+    2,
+    4,
+    8,
+    16,
+    32
+   ]
+  }
+ ],
+ "reference": "\ndef sort_array(arr):\n    \"\"\"\n    In this Kata, you have to sort an array of non-negative integers according to\n    number of ones in their binary representation in ascending order.\n    For similar number of ones, sort based on decimal value.\n\n    It must be implemented like this:\n    >>> sort_array([1, 5, 2, 3, 4]) == [1, 2, 3, 4, 5]\n    >>> sort_array([-2, -3, -4, -5, -6]) == [-6, -5, -4, -3, -2]\n    >>> sort_array([1, 0, 2, 3, 4]) [0, 1, 2, 3, 4]\n    \"\"\"\n    return sorted(sorted(arr), key=lambda x: bin(x)[2:].count('1'))\n"
+}

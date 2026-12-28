@@ -1,0 +1,198 @@
+{
+ "title": "HumanEval/120: maximum",
+ "function": "maximum",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    [
+     -3,
+     -4,
+     5
+    ],
+    3
+   ],
+   "expected": [
+    -4,
+    -3,
+    5
+   ]
+  },
+  {
+   "name": "test 2",
+   "args": [
+    [
+     4,
+     -4,
+     4
+    ],
+    2
+   ],
+   "expected": [
+    4,
+    4
+   ]
+  },
+  {
+   "name": "test 3",
+   "args": [
+    [
+     -3,
+     2,
+     1,
+     2,
+     -1,
+     -2,
+     1
+    ],
+    1
+   ],
+   "expected": [
+    2
+   ]
+  },
+  {
+   "name": "test 4",
+   "args": [
+    [
+     123,
+     -123,
+     20,
+     0,
+     1,
+     2,
+     -3
+    ],
+    3
+   ],
+   "expected": [
+    2,
+    20,
+    123
+   ]
+  },
+  {
+   "name": "test 5",
+   "args": [
+    [
+     -123,
+     20,
+     0,
+     1,
+     2,
+     -3
+    ],
+    4
+   ],
+   "expected": [
+    0,
+    1,
+    2,
+    20
+   ]
+  },
+  {
+   "name": "test 6",
+   "args": [
+    [
+     5,
+     15,
+     0,
+     3,
+     -13,
+     -8,
+     0
+    ],
+    7
+   ],
+   "expected": [
+    -13,
+    -8,
+    0,
+    0,
+    3,
+    5,
+    15
+   ]
+  },
+  {
+   "name": "test 7",
+   "args": [
+    [
+     -1,
+     0,
+     2,
+     5,
+     3,
+     -10
+    ],
+    2
+   ],
+   "expected": [
+    3,
+    5
+   ]
+  },
+  {
+   "name": "test 8",
+   "args": [
+    [
+     1,
+     0,
+     5,
+     -7
+    ],
+    1
+   ],
+   "expected": [
+    5
+   ]
+  },
+  {
+   "name": "test 9",
+   "args": [
+    [
+     4,
+     -4
+    ],
+    2
+   ],
+   "expected": [
+    -4,
+    4
+   ]
+  },
+  {
+   "name": "test 10",
+   "args": [
+    [
+     -10,
+     10
+    ],
+    2
+   ],
+   "expected": [
+    -10,
+    10
+   ]
+  },
+  {
+   "name": "test 11",
+   "args": [
+    [
+     1,
+     2,
+     3,
+     -23,
+     243,
+     -400,
+     0
+    ],
+    0
+   ],
+   "expected": []
+  }
+ ],
+ "reference": "\ndef maximum(arr, k):\n    \"\"\"\n    Given an array arr of integers and a positive integer k, return a sorted list \n    of length k with the maximum k numbers in arr.\n\n    Example 1:\n\n        Input: arr = [-3, -4, 5], k = 3\n        Output: [-4, -3, 5]\n\n    Example 2:\n\n        Input: arr = [4, -4, 4], k = 2\n        Output: [4, 4]\n\n    Example 3:\n\n        Input: arr = [-3, 2, 1, 2, -1, -2, 1], k = 1\n        Output: [2]\n\n    Note:\n        1. The length of the array will be in the range of [1, 1000].\n        2. The elements in the array will be in the range of [-1000, 1000].\n        3. 0 <= k <= len(arr)\n    \"\"\"\n    if k == 0:\n        return []\n    arr.sort()\n    ans = arr[-k:]\n    return ans\n"
+}

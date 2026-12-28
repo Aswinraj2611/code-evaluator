@@ -1,0 +1,56 @@
+{
+ "title": "HumanEval/44: change_base",
+ "function": "change_base",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    8,
+    3
+   ],
+   "expected": "22"
+  },
+  {
+   "name": "test 2",
+   "args": [
+    9,
+    3
+   ],
+   "expected": "100"
+  },
+  {
+   "name": "test 3",
+   "args": [
+    234,
+    2
+   ],
+   "expected": "11101010"
+  },
+  {
+   "name": "test 4",
+   "args": [
+    16,
+    2
+   ],
+   "expected": "10000"
+  },
+  {
+   "name": "test 5",
+   "args": [
+    8,
+    2
+   ],
+   "expected": "1000"
+  },
+  {
+   "name": "test 6",
+   "args": [
+    7,
+    2
+   ],
+   "expected": "111"
+  }
+ ],
+ "reference": "\n\ndef change_base(x: int, base: int):\n    \"\"\"Change numerical base of input number x to base.\n    return string representation after the conversion.\n    base numbers are less than 10.\n    >>> change_base(8, 3)\n    '22'\n    >>> change_base(8, 2)\n    '1000'\n    >>> change_base(7, 2)\n    '111'\n    \"\"\"\n    ret = \"\"\n    while x > 0:\n        ret = str(x % base) + ret\n        x //= base\n    return ret\n"
+}

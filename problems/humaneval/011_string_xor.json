@@ -1,0 +1,32 @@
+{
+ "title": "HumanEval/11: string_xor",
+ "function": "string_xor",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    "111000",
+    "101010"
+   ],
+   "expected": "010010"
+  },
+  {
+   "name": "test 2",
+   "args": [
+    "1",
+    "1"
+   ],
+   "expected": "0"
+  },
+  {
+   "name": "test 3",
+   "args": [
+    "0101",
+    "0000"
+   ],
+   "expected": "0101"
+  }
+ ],
+ "reference": "from typing import List\n\n\ndef string_xor(a: str, b: str) -> str:\n    \"\"\" Input are two strings a and b consisting only of 1s and 0s.\n    Perform binary XOR on these inputs and return result also as a string.\n    >>> string_xor('010', '110')\n    '100'\n    \"\"\"\n    def xor(i, j):\n        if i == j:\n            return '0'\n        else:\n            return '1'\n\n    return ''.join(xor(x, y) for x, y in zip(a, b))\n"
+}

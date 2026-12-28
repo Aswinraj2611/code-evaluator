@@ -1,0 +1,18 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m unittest -v
+      - name: The same tests inside locked Docker containers
+        run: |
+          docker pull --quiet python:3.13-slim
+          TEST_DOCKER=1 python -m unittest -v
+      - run: python benchmark.py

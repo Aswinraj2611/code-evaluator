@@ -1,0 +1,65 @@
+{
+ "title": "HumanEval/104: unique_digits",
+ "function": "unique_digits",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    [
+     15,
+     33,
+     1422,
+     1
+    ]
+   ],
+   "expected": [
+    1,
+    15,
+    33
+   ]
+  },
+  {
+   "name": "test 2",
+   "args": [
+    [
+     152,
+     323,
+     1422,
+     10
+    ]
+   ],
+   "expected": []
+  },
+  {
+   "name": "test 3",
+   "args": [
+    [
+     12345,
+     2033,
+     111,
+     151
+    ]
+   ],
+   "expected": [
+    111,
+    151
+   ]
+  },
+  {
+   "name": "test 4",
+   "args": [
+    [
+     135,
+     103,
+     31
+    ]
+   ],
+   "expected": [
+    31,
+    135
+   ]
+  }
+ ],
+ "reference": "\ndef unique_digits(x):\n    \"\"\"Given a list of positive integers x. return a sorted list of all \n    elements that hasn't any even digit.\n\n    Note: Returned list should be sorted in increasing order.\n    \n    For example:\n    >>> unique_digits([15, 33, 1422, 1])\n    [1, 15, 33]\n    >>> unique_digits([152, 323, 1422, 10])\n    []\n    \"\"\"\n    odd_digit_elements = []\n    for i in x:\n        if all (int(c) % 2 == 1 for c in str(i)):\n            odd_digit_elements.append(i)\n    return sorted(odd_digit_elements)\n"
+}

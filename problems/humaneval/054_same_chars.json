@@ -1,0 +1,64 @@
+{
+ "title": "HumanEval/54: same_chars",
+ "function": "same_chars",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    "eabcdzzzz",
+    "dddzzzzzzzddeddabc"
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 2",
+   "args": [
+    "abcd",
+    "dddddddabc"
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 3",
+   "args": [
+    "dddddddabc",
+    "abcd"
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 4",
+   "args": [
+    "eabcd",
+    "dddddddabc"
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 5",
+   "args": [
+    "abcd",
+    "dddddddabcf"
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 6",
+   "args": [
+    "eabcdzzzz",
+    "dddzzzzzzzddddabc"
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 7",
+   "args": [
+    "aabb",
+    "aaccc"
+   ],
+   "expected": false
+  }
+ ],
+ "reference": "\n\ndef same_chars(s0: str, s1: str):\n    \"\"\"\n    Check if two words have the same characters.\n    >>> same_chars('eabcdzzzz', 'dddzzzzzzzddeddabc')\n    True\n    >>> same_chars('abcd', 'dddddddabc')\n    True\n    >>> same_chars('dddddddabc', 'abcd')\n    True\n    >>> same_chars('eabcd', 'dddddddabc')\n    False\n    >>> same_chars('abcd', 'dddddddabce')\n    False\n    >>> same_chars('eabcdzzzz', 'dddzzzzzzzddddabc')\n    False\n    \"\"\"\n    return set(s0) == set(s1)\n"
+}

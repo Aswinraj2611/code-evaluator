@@ -1,0 +1,50 @@
+{
+ "title": "HumanEval/22: filter_integers",
+ "function": "filter_integers",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    []
+   ],
+   "expected": []
+  },
+  {
+   "name": "test 2",
+   "args": [
+    [
+     4,
+     {},
+     [],
+     23.2,
+     9,
+     "adasd"
+    ]
+   ],
+   "expected": [
+    4,
+    9
+   ]
+  },
+  {
+   "name": "test 3",
+   "args": [
+    [
+     3,
+     "c",
+     3,
+     3,
+     "a",
+     "b"
+    ]
+   ],
+   "expected": [
+    3,
+    3,
+    3
+   ]
+  }
+ ],
+ "reference": "from typing import List, Any\n\n\ndef filter_integers(values: List[Any]) -> List[int]:\n    \"\"\" Filter given list of any python values only for integers\n    >>> filter_integers(['a', 3.14, 5])\n    [5]\n    >>> filter_integers([1, 2, 3, 'abc', {}, []])\n    [1, 2, 3]\n    \"\"\"\n    return [x for x in values if isinstance(x, int)]\n"
+}

@@ -1,0 +1,71 @@
+{
+ "title": "HumanEval/7: filter_by_substring",
+ "function": "filter_by_substring",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    [],
+    "john"
+   ],
+   "expected": []
+  },
+  {
+   "name": "test 2",
+   "args": [
+    [
+     "xxx",
+     "asd",
+     "xxy",
+     "john doe",
+     "xxxAAA",
+     "xxx"
+    ],
+    "xxx"
+   ],
+   "expected": [
+    "xxx",
+    "xxxAAA",
+    "xxx"
+   ]
+  },
+  {
+   "name": "test 3",
+   "args": [
+    [
+     "xxx",
+     "asd",
+     "aaaxxy",
+     "john doe",
+     "xxxAAA",
+     "xxx"
+    ],
+    "xx"
+   ],
+   "expected": [
+    "xxx",
+    "aaaxxy",
+    "xxxAAA",
+    "xxx"
+   ]
+  },
+  {
+   "name": "test 4",
+   "args": [
+    [
+     "grunt",
+     "trumpet",
+     "prune",
+     "gruesome"
+    ],
+    "run"
+   ],
+   "expected": [
+    "grunt",
+    "prune"
+   ]
+  }
+ ],
+ "reference": "from typing import List\n\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], 'a')\n    []\n    >>> filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a')\n    ['abc', 'bacd', 'array']\n    \"\"\"\n    return [x for x in strings if substring in x]\n"
+}

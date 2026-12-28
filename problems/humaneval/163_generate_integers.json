@@ -1,0 +1,55 @@
+{
+ "title": "HumanEval/163: generate_integers",
+ "function": "generate_integers",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    2,
+    10
+   ],
+   "expected": [
+    2,
+    4,
+    6,
+    8
+   ]
+  },
+  {
+   "name": "test 2",
+   "args": [
+    10,
+    2
+   ],
+   "expected": [
+    2,
+    4,
+    6,
+    8
+   ]
+  },
+  {
+   "name": "test 3",
+   "args": [
+    132,
+    2
+   ],
+   "expected": [
+    2,
+    4,
+    6,
+    8
+   ]
+  },
+  {
+   "name": "test 4",
+   "args": [
+    17,
+    89
+   ],
+   "expected": []
+  }
+ ],
+ "reference": "\ndef generate_integers(a, b):\n    \"\"\"\n    Given two positive integers a and b, return the even digits between a\n    and b, in ascending order.\n\n    For example:\n    generate_integers(2, 8) => [2, 4, 6, 8]\n    generate_integers(8, 2) => [2, 4, 6, 8]\n    generate_integers(10, 14) => []\n    \"\"\"\n    lower = max(2, min(a, b))\n    upper = min(8, max(a, b))\n\n    return [i for i in range(lower, upper+1) if i % 2 == 0]\n"
+}

@@ -1,0 +1,36 @@
+{
+ "title": "HumanEval/16: count_distinct_characters",
+ "function": "count_distinct_characters",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    ""
+   ],
+   "expected": 0
+  },
+  {
+   "name": "test 2",
+   "args": [
+    "abcde"
+   ],
+   "expected": 5
+  },
+  {
+   "name": "test 3",
+   "args": [
+    "aaaaAAAAaaaa"
+   ],
+   "expected": 1
+  },
+  {
+   "name": "test 4",
+   "args": [
+    "Jerry jERRY JeRRRY"
+   ],
+   "expected": 5
+  }
+ ],
+ "reference": "\n\ndef count_distinct_characters(string: str) -> int:\n    \"\"\" Given a string, find out how many distinct characters (regardless of case) does it consist of\n    >>> count_distinct_characters('xyzXYZ')\n    3\n    >>> count_distinct_characters('Jerry')\n    4\n    \"\"\"\n    return len(set(string.lower()))\n"
+}

@@ -1,0 +1,169 @@
+{
+ "title": "HumanEval/70: strange_sort_list",
+ "function": "strange_sort_list",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    [
+     1,
+     2,
+     3,
+     4
+    ]
+   ],
+   "expected": [
+    1,
+    4,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "test 2",
+   "args": [
+    [
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   ],
+   "expected": [
+    5,
+    9,
+    6,
+    8,
+    7
+   ]
+  },
+  {
+   "name": "test 3",
+   "args": [
+    [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   ],
+   "expected": [
+    1,
+    5,
+    2,
+    4,
+    3
+   ]
+  },
+  {
+   "name": "test 4",
+   "args": [
+    [
+     5,
+     6,
+     7,
+     8,
+     9,
+     1
+    ]
+   ],
+   "expected": [
+    1,
+    9,
+    5,
+    8,
+    6,
+    7
+   ]
+  },
+  {
+   "name": "test 5",
+   "args": [
+    [
+     5,
+     5,
+     5,
+     5
+    ]
+   ],
+   "expected": [
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  {
+   "name": "test 6",
+   "args": [
+    []
+   ],
+   "expected": []
+  },
+  {
+   "name": "test 7",
+   "args": [
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   ],
+   "expected": [
+    1,
+    8,
+    2,
+    7,
+    3,
+    6,
+    4,
+    5
+   ]
+  },
+  {
+   "name": "test 8",
+   "args": [
+    [
+     0,
+     2,
+     2,
+     2,
+     5,
+     5,
+     -5,
+     -5
+    ]
+   ],
+   "expected": [
+    -5,
+    5,
+    -5,
+    5,
+    0,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "test 9",
+   "args": [
+    [
+     111111
+    ]
+   ],
+   "expected": [
+    111111
+   ]
+  }
+ ],
+ "reference": "\ndef strange_sort_list(lst):\n    '''\n    Given list of integers, return list in strange order.\n    Strange sorting, is when you start with the minimum value,\n    then maximum of the remaining integers, then minimum and so on.\n\n    Examples:\n    strange_sort_list([1, 2, 3, 4]) == [1, 4, 2, 3]\n    strange_sort_list([5, 5, 5, 5]) == [5, 5, 5, 5]\n    strange_sort_list([]) == []\n    '''\n    res, switch = [], True\n    while lst:\n        res.append(min(lst) if switch else max(lst))\n        lst.remove(res[-1])\n        switch = not switch\n    return res\n"
+}

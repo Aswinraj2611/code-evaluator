@@ -1,0 +1,70 @@
+{
+ "title": "HumanEval/30: get_positive",
+ "function": "get_positive",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    [
+     -1,
+     -2,
+     4,
+     5,
+     6
+    ]
+   ],
+   "expected": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "name": "test 2",
+   "args": [
+    [
+     5,
+     3,
+     -5,
+     2,
+     3,
+     3,
+     9,
+     0,
+     123,
+     1,
+     -10
+    ]
+   ],
+   "expected": [
+    5,
+    3,
+    2,
+    3,
+    3,
+    9,
+    123,
+    1
+   ]
+  },
+  {
+   "name": "test 3",
+   "args": [
+    [
+     -1,
+     -2
+    ]
+   ],
+   "expected": []
+  },
+  {
+   "name": "test 4",
+   "args": [
+    []
+   ],
+   "expected": []
+  }
+ ],
+ "reference": "\n\ndef get_positive(l: list):\n    \"\"\"Return only positive numbers in the list.\n    >>> get_positive([-1, 2, -4, 5, 6])\n    [2, 5, 6]\n    >>> get_positive([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10])\n    [5, 3, 2, 3, 9, 123, 1]\n    \"\"\"\n    return [e for e in l if e > 0]\n"
+}

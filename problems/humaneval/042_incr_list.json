@@ -1,0 +1,57 @@
+{
+ "title": "HumanEval/42: incr_list",
+ "function": "incr_list",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    []
+   ],
+   "expected": []
+  },
+  {
+   "name": "test 2",
+   "args": [
+    [
+     3,
+     2,
+     1
+    ]
+   ],
+   "expected": [
+    4,
+    3,
+    2
+   ]
+  },
+  {
+   "name": "test 3",
+   "args": [
+    [
+     5,
+     2,
+     5,
+     2,
+     3,
+     3,
+     9,
+     0,
+     123
+    ]
+   ],
+   "expected": [
+    6,
+    3,
+    6,
+    3,
+    4,
+    4,
+    10,
+    1,
+    124
+   ]
+  }
+ ],
+ "reference": "\n\ndef incr_list(l: list):\n    \"\"\"Return list with elements incremented by 1.\n    >>> incr_list([1, 2, 3])\n    [2, 3, 4]\n    >>> incr_list([5, 3, 5, 2, 3, 3, 9, 0, 123])\n    [6, 4, 6, 3, 4, 4, 10, 1, 124]\n    \"\"\"\n    return [(e + 1) for e in l]\n"
+}

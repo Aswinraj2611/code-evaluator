@@ -1,0 +1,57 @@
+{
+ "title": "HumanEval/48: is_palindrome",
+ "function": "is_palindrome",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    ""
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 2",
+   "args": [
+    "aba"
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 3",
+   "args": [
+    "aaaaa"
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 4",
+   "args": [
+    "zbcd"
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 5",
+   "args": [
+    "xywyx"
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 6",
+   "args": [
+    "xywyz"
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 7",
+   "args": [
+    "xywzx"
+   ],
+   "expected": false
+  }
+ ],
+ "reference": "\n\ndef is_palindrome(text: str):\n    \"\"\"\n    Checks if given string is a palindrome\n    >>> is_palindrome('')\n    True\n    >>> is_palindrome('aba')\n    True\n    >>> is_palindrome('aaaaa')\n    True\n    >>> is_palindrome('zbcd')\n    False\n    \"\"\"\n    for i in range(len(text)):\n        if text[i] != text[len(text) - 1 - i]:\n            return False\n    return True\n"
+}

@@ -1,0 +1,88 @@
+{
+ "title": "HumanEval/155: even_odd_count",
+ "function": "even_odd_count",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    7
+   ],
+   "expected": [
+    0,
+    1
+   ]
+  },
+  {
+   "name": "test 2",
+   "args": [
+    -78
+   ],
+   "expected": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "test 3",
+   "args": [
+    3452
+   ],
+   "expected": [
+    2,
+    2
+   ]
+  },
+  {
+   "name": "test 4",
+   "args": [
+    346211
+   ],
+   "expected": [
+    3,
+    3
+   ]
+  },
+  {
+   "name": "test 5",
+   "args": [
+    -345821
+   ],
+   "expected": [
+    3,
+    3
+   ]
+  },
+  {
+   "name": "test 6",
+   "args": [
+    -2
+   ],
+   "expected": [
+    1,
+    0
+   ]
+  },
+  {
+   "name": "test 7",
+   "args": [
+    -45347
+   ],
+   "expected": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "test 8",
+   "args": [
+    0
+   ],
+   "expected": [
+    1,
+    0
+   ]
+  }
+ ],
+ "reference": "\ndef even_odd_count(num):\n    \"\"\"Given an integer. return a tuple that has the number of even and odd digits respectively.\n\n     Example:\n        even_odd_count(-12) ==> (1, 1)\n        even_odd_count(123) ==> (1, 2)\n    \"\"\"\n    even_count = 0\n    odd_count = 0\n    for i in str(abs(num)):\n        if int(i)%2==0:\n            even_count +=1\n        else:\n            odd_count +=1\n    return (even_count, odd_count)\n"
+}

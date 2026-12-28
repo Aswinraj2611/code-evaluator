@@ -1,0 +1,43 @@
+{
+ "title": "HumanEval/24: largest_divisor",
+ "function": "largest_divisor",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    3
+   ],
+   "expected": 1
+  },
+  {
+   "name": "test 2",
+   "args": [
+    7
+   ],
+   "expected": 1
+  },
+  {
+   "name": "test 3",
+   "args": [
+    10
+   ],
+   "expected": 5
+  },
+  {
+   "name": "test 4",
+   "args": [
+    100
+   ],
+   "expected": 50
+  },
+  {
+   "name": "test 5",
+   "args": [
+    49
+   ],
+   "expected": 7
+  }
+ ],
+ "reference": "\n\ndef largest_divisor(n: int) -> int:\n    \"\"\" For a given number n, find the largest number that divides n evenly, smaller than n\n    >>> largest_divisor(15)\n    5\n    \"\"\"\n    for i in reversed(range(n)):\n        if n % i == 0:\n            return i\n"
+}

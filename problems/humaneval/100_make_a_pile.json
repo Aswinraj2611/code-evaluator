@@ -1,0 +1,74 @@
+{
+ "title": "HumanEval/100: make_a_pile",
+ "function": "make_a_pile",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    3
+   ],
+   "expected": [
+    3,
+    5,
+    7
+   ]
+  },
+  {
+   "name": "test 2",
+   "args": [
+    4
+   ],
+   "expected": [
+    4,
+    6,
+    8,
+    10
+   ]
+  },
+  {
+   "name": "test 3",
+   "args": [
+    5
+   ],
+   "expected": [
+    5,
+    7,
+    9,
+    11,
+    13
+   ]
+  },
+  {
+   "name": "test 4",
+   "args": [
+    6
+   ],
+   "expected": [
+    6,
+    8,
+    10,
+    12,
+    14,
+    16
+   ]
+  },
+  {
+   "name": "test 5",
+   "args": [
+    8
+   ],
+   "expected": [
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22
+   ]
+  }
+ ],
+ "reference": "\ndef make_a_pile(n):\n    \"\"\"\n    Given a positive integer n, you have to make a pile of n levels of stones.\n    The first level has n stones.\n    The number of stones in the next level is:\n        - the next odd number if n is odd.\n        - the next even number if n is even.\n    Return the number of stones in each level in a list, where element at index\n    i represents the number of stones in the level (i+1).\n\n    Examples:\n    >>> make_a_pile(3)\n    [3, 5, 7]\n    \"\"\"\n    return [n + 2*i for i in range(n)]\n"
+}

@@ -1,0 +1,48 @@
+{
+ "title": "HumanEval/65: circular_shift",
+ "function": "circular_shift",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    100,
+    2
+   ],
+   "expected": "001"
+  },
+  {
+   "name": "test 2",
+   "args": [
+    12,
+    2
+   ],
+   "expected": "12"
+  },
+  {
+   "name": "test 3",
+   "args": [
+    97,
+    8
+   ],
+   "expected": "79"
+  },
+  {
+   "name": "test 4",
+   "args": [
+    12,
+    1
+   ],
+   "expected": "21"
+  },
+  {
+   "name": "test 5",
+   "args": [
+    11,
+    101
+   ],
+   "expected": "11"
+  }
+ ],
+ "reference": "\ndef circular_shift(x, shift):\n    \"\"\"Circular shift the digits of the integer x, shift the digits right by shift\n    and return the result as a string.\n    If shift > number of digits, return digits reversed.\n    >>> circular_shift(12, 1)\n    \"21\"\n    >>> circular_shift(12, 2)\n    \"12\"\n    \"\"\"\n    s = str(x)\n    if shift > len(s):\n        return s[::-1]\n    else:\n        return s[len(s) - shift:] + s[:len(s) - shift]\n"
+}

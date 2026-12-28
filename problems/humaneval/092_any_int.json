@@ -1,0 +1,98 @@
+{
+ "title": "HumanEval/92: any_int",
+ "function": "any_int",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    2,
+    3,
+    1
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 2",
+   "args": [
+    2.5,
+    2,
+    3
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 3",
+   "args": [
+    1.5,
+    5,
+    3.5
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 4",
+   "args": [
+    2,
+    6,
+    2
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 5",
+   "args": [
+    4,
+    2,
+    2
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 6",
+   "args": [
+    2.2,
+    2.2,
+    2.2
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 7",
+   "args": [
+    -4,
+    6,
+    2
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 8",
+   "args": [
+    2,
+    1,
+    1
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 9",
+   "args": [
+    3,
+    4,
+    7
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 10",
+   "args": [
+    3.0,
+    4,
+    7
+   ],
+   "expected": false
+  }
+ ],
+ "reference": "\ndef any_int(x, y, z):\n    '''\n    Create a function that takes 3 numbers.\n    Returns true if one of the numbers is equal to the sum of the other two, and all numbers are integers.\n    Returns false in any other cases.\n    \n    Examples\n    any_int(5, 2, 7) \u279e True\n    \n    any_int(3, 2, 2) \u279e False\n\n    any_int(3, -2, 1) \u279e True\n    \n    any_int(3.6, -2.2, 2) \u279e False\n  \n\n    \n    '''\n    \n    if isinstance(x,int) and isinstance(y,int) and isinstance(z,int):\n        if (x+y==z) or (x+z==y) or (y+z==x):\n            return True\n        return False\n    return False\n"
+}

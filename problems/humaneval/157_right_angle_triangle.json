@@ -1,0 +1,107 @@
+{
+ "title": "HumanEval/157: right_angle_triangle",
+ "function": "right_angle_triangle",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    3,
+    4,
+    5
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 2",
+   "args": [
+    1,
+    2,
+    3
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 3",
+   "args": [
+    10,
+    6,
+    8
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 4",
+   "args": [
+    2,
+    2,
+    2
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 5",
+   "args": [
+    7,
+    24,
+    25
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 6",
+   "args": [
+    10,
+    5,
+    7
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 7",
+   "args": [
+    5,
+    12,
+    13
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 8",
+   "args": [
+    15,
+    8,
+    17
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 9",
+   "args": [
+    48,
+    55,
+    73
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 10",
+   "args": [
+    1,
+    1,
+    1
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 11",
+   "args": [
+    2,
+    2,
+    10
+   ],
+   "expected": false
+  }
+ ],
+ "reference": "\ndef right_angle_triangle(a, b, c):\n    '''\n    Given the lengths of the three sides of a triangle. Return True if the three\n    sides form a right-angled triangle, False otherwise.\n    A right-angled triangle is a triangle in which one angle is right angle or \n    90 degree.\n    Example:\n    right_angle_triangle(3, 4, 5) == True\n    right_angle_triangle(1, 2, 3) == False\n    '''\n    return a*a == b*b + c*c or b*b == a*a + c*c or c*c == a*a + b*b\n"
+}

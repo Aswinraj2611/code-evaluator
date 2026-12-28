@@ -1,0 +1,64 @@
+{
+ "title": "HumanEval/89: encrypt",
+ "function": "encrypt",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    "hi"
+   ],
+   "expected": "lm"
+  },
+  {
+   "name": "test 2",
+   "args": [
+    "asdfghjkl"
+   ],
+   "expected": "ewhjklnop"
+  },
+  {
+   "name": "test 3",
+   "args": [
+    "gf"
+   ],
+   "expected": "kj"
+  },
+  {
+   "name": "test 4",
+   "args": [
+    "et"
+   ],
+   "expected": "ix"
+  },
+  {
+   "name": "test 5",
+   "args": [
+    "faewfawefaewg"
+   ],
+   "expected": "jeiajeaijeiak"
+  },
+  {
+   "name": "test 6",
+   "args": [
+    "hellomyfriend"
+   ],
+   "expected": "lippsqcjvmirh"
+  },
+  {
+   "name": "test 7",
+   "args": [
+    "dxzdlmnilfuhmilufhlihufnmlimnufhlimnufhfucufh"
+   ],
+   "expected": "hbdhpqrmpjylqmpyjlpmlyjrqpmqryjlpmqryjljygyjl"
+  },
+  {
+   "name": "test 8",
+   "args": [
+    "a"
+   ],
+   "expected": "e"
+  }
+ ],
+ "reference": "\ndef encrypt(s):\n    \"\"\"Create a function encrypt that takes a string as an argument and\n    returns a string encrypted with the alphabet being rotated. \n    The alphabet should be rotated in a manner such that the letters \n    shift down by two multiplied to two places.\n    For example:\n    encrypt('hi') returns 'lm'\n    encrypt('asdfghjkl') returns 'ewhjklnop'\n    encrypt('gf') returns 'kj'\n    encrypt('et') returns 'ix'\n    \"\"\"\n    d = 'abcdefghijklmnopqrstuvwxyz'\n    out = ''\n    for c in s:\n        if c in d:\n            out += d[(d.index(c)+2*2) % 26]\n        else:\n            out += c\n    return out\n"
+}

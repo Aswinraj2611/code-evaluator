@@ -1,0 +1,40 @@
+{
+ "title": "HumanEval/13: greatest_common_divisor",
+ "function": "greatest_common_divisor",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    3,
+    7
+   ],
+   "expected": 1
+  },
+  {
+   "name": "test 2",
+   "args": [
+    10,
+    15
+   ],
+   "expected": 5
+  },
+  {
+   "name": "test 3",
+   "args": [
+    49,
+    14
+   ],
+   "expected": 7
+  },
+  {
+   "name": "test 4",
+   "args": [
+    144,
+    60
+   ],
+   "expected": 12
+  }
+ ],
+ "reference": "\n\ndef greatest_common_divisor(a: int, b: int) -> int:\n    \"\"\" Return a greatest common divisor of two integers a and b\n    >>> greatest_common_divisor(3, 5)\n    1\n    >>> greatest_common_divisor(25, 15)\n    5\n    \"\"\"\n    while b:\n        a, b = b, a % b\n    return a\n"
+}

@@ -1,0 +1,90 @@
+{
+ "title": "HumanEval/3: below_zero",
+ "function": "below_zero",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    []
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 2",
+   "args": [
+    [
+     1,
+     2,
+     -3,
+     1,
+     2,
+     -3
+    ]
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 3",
+   "args": [
+    [
+     1,
+     2,
+     -4,
+     5,
+     6
+    ]
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 4",
+   "args": [
+    [
+     1,
+     -1,
+     2,
+     -2,
+     5,
+     -5,
+     4,
+     -4
+    ]
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 5",
+   "args": [
+    [
+     1,
+     -1,
+     2,
+     -2,
+     5,
+     -5,
+     4,
+     -5
+    ]
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 6",
+   "args": [
+    [
+     1,
+     -2,
+     2,
+     -2,
+     5,
+     -5,
+     4,
+     -4
+    ]
+   ],
+   "expected": true
+  }
+ ],
+ "reference": "from typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    \"\"\" You're given a list of deposit and withdrawal operations on a bank account that starts with\n    zero balance. Your task is to detect if at any point the balance of account fallls below zero, and\n    at that point function should return True. Otherwise it should return False.\n    >>> below_zero([1, 2, 3])\n    False\n    >>> below_zero([1, 2, -4, 5])\n    True\n    \"\"\"\n    balance = 0\n\n    for op in operations:\n        balance += op\n        if balance < 0:\n            return True\n\n    return False\n"
+}

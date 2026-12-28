@@ -1,0 +1,29 @@
+{
+ "title": "HumanEval/23: strlen",
+ "function": "strlen",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    ""
+   ],
+   "expected": 0
+  },
+  {
+   "name": "test 2",
+   "args": [
+    "x"
+   ],
+   "expected": 1
+  },
+  {
+   "name": "test 3",
+   "args": [
+    "asdasnakj"
+   ],
+   "expected": 9
+  }
+ ],
+ "reference": "\n\ndef strlen(string: str) -> int:\n    \"\"\" Return length of given string\n    >>> strlen('')\n    0\n    >>> strlen('abc')\n    3\n    \"\"\"\n    return len(string)\n"
+}

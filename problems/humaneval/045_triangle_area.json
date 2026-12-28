@@ -1,0 +1,32 @@
+{
+ "title": "HumanEval/45: triangle_area",
+ "function": "triangle_area",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    5,
+    3
+   ],
+   "expected": 7.5
+  },
+  {
+   "name": "test 2",
+   "args": [
+    2,
+    2
+   ],
+   "expected": 2.0
+  },
+  {
+   "name": "test 3",
+   "args": [
+    10,
+    8
+   ],
+   "expected": 40.0
+  }
+ ],
+ "reference": "\n\ndef triangle_area(a, h):\n    \"\"\"Given length of a side and high return area for a triangle.\n    >>> triangle_area(5, 3)\n    7.5\n    \"\"\"\n    return a * h / 2.0\n"
+}

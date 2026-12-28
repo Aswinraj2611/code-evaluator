@@ -1,0 +1,121 @@
+{
+ "title": "HumanEval/88: sort_array",
+ "function": "sort_array",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    []
+   ],
+   "expected": []
+  },
+  {
+   "name": "test 2",
+   "args": [
+    [
+     5
+    ]
+   ],
+   "expected": [
+    5
+   ]
+  },
+  {
+   "name": "test 3",
+   "args": [
+    [
+     2,
+     4,
+     3,
+     0,
+     1,
+     5
+    ]
+   ],
+   "expected": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "name": "test 4",
+   "args": [
+    [
+     2,
+     4,
+     3,
+     0,
+     1,
+     5,
+     6
+    ]
+   ],
+   "expected": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "test 5",
+   "args": [
+    [
+     2,
+     1
+    ]
+   ],
+   "expected": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "test 6",
+   "args": [
+    [
+     15,
+     42,
+     87,
+     32,
+     11,
+     0
+    ]
+   ],
+   "expected": [
+    0,
+    11,
+    15,
+    32,
+    42,
+    87
+   ]
+  },
+  {
+   "name": "test 7",
+   "args": [
+    [
+     21,
+     14,
+     23,
+     11
+    ]
+   ],
+   "expected": [
+    23,
+    21,
+    14,
+    11
+   ]
+  }
+ ],
+ "reference": "\ndef sort_array(array):\n    \"\"\"\n    Given an array of non-negative integers, return a copy of the given array after sorting,\n    you will sort the given array in ascending order if the sum( first index value, last index value) is odd,\n    or sort it in descending order if the sum( first index value, last index value) is even.\n\n    Note:\n    * don't change the given array.\n\n    Examples:\n    * sort_array([]) => []\n    * sort_array([5]) => [5]\n    * sort_array([2, 4, 3, 0, 1, 5]) => [0, 1, 2, 3, 4, 5]\n    * sort_array([2, 4, 3, 0, 1, 5, 6]) => [6, 5, 4, 3, 2, 1, 0]\n    \"\"\"\n    return [] if len(array) == 0 else sorted(array, reverse= (array[0]+array[-1]) % 2 == 0) \n"
+}

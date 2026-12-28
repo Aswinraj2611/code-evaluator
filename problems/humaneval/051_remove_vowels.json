@@ -1,0 +1,57 @@
+{
+ "title": "HumanEval/51: remove_vowels",
+ "function": "remove_vowels",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    ""
+   ],
+   "expected": ""
+  },
+  {
+   "name": "test 2",
+   "args": [
+    "abcdef\nghijklm"
+   ],
+   "expected": "bcdf\nghjklm"
+  },
+  {
+   "name": "test 3",
+   "args": [
+    "fedcba"
+   ],
+   "expected": "fdcb"
+  },
+  {
+   "name": "test 4",
+   "args": [
+    "eeeee"
+   ],
+   "expected": ""
+  },
+  {
+   "name": "test 5",
+   "args": [
+    "acBAA"
+   ],
+   "expected": "cB"
+  },
+  {
+   "name": "test 6",
+   "args": [
+    "EcBOO"
+   ],
+   "expected": "cB"
+  },
+  {
+   "name": "test 7",
+   "args": [
+    "ybcd"
+   ],
+   "expected": "ybcd"
+  }
+ ],
+ "reference": "\n\ndef remove_vowels(text):\n    \"\"\"\n    remove_vowels is a function that takes string and returns string without vowels.\n    >>> remove_vowels('')\n    ''\n    >>> remove_vowels(\"abcdef\\nghijklm\")\n    'bcdf\\nghjklm'\n    >>> remove_vowels('abcdef')\n    'bcdf'\n    >>> remove_vowels('aaaaa')\n    ''\n    >>> remove_vowels('aaBAA')\n    'B'\n    >>> remove_vowels('zbcd')\n    'zbcd'\n    \"\"\"\n    return \"\".join([s for s in text if s.lower() not in [\"a\", \"e\", \"i\", \"o\", \"u\"]])\n"
+}

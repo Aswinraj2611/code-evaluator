@@ -1,0 +1,88 @@
+{
+ "title": "HumanEval/76: is_simple_power",
+ "function": "is_simple_power",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    16,
+    2
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 2",
+   "args": [
+    143214,
+    16
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 3",
+   "args": [
+    4,
+    2
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 4",
+   "args": [
+    9,
+    3
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 5",
+   "args": [
+    16,
+    4
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 6",
+   "args": [
+    24,
+    2
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 7",
+   "args": [
+    128,
+    4
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 8",
+   "args": [
+    12,
+    6
+   ],
+   "expected": false
+  },
+  {
+   "name": "test 9",
+   "args": [
+    1,
+    1
+   ],
+   "expected": true
+  },
+  {
+   "name": "test 10",
+   "args": [
+    1,
+    12
+   ],
+   "expected": true
+  }
+ ],
+ "reference": "\ndef is_simple_power(x, n):\n    \"\"\"Your task is to write a function that returns true if a number x is a simple\n    power of n and false in other cases.\n    x is a simple power of n if n**int=x\n    For example:\n    is_simple_power(1, 4) => true\n    is_simple_power(2, 2) => true\n    is_simple_power(8, 2) => true\n    is_simple_power(3, 2) => false\n    is_simple_power(3, 1) => false\n    is_simple_power(5, 3) => false\n    \"\"\"\n    if (n == 1): \n        return (x == 1) \n    power = 1\n    while (power < x): \n        power = power * n \n    return (power == x) \n"
+}

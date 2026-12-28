@@ -1,0 +1,64 @@
+{
+ "title": "HumanEval/67: fruit_distribution",
+ "function": "fruit_distribution",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    "5 apples and 6 oranges",
+    19
+   ],
+   "expected": 8
+  },
+  {
+   "name": "test 2",
+   "args": [
+    "5 apples and 6 oranges",
+    21
+   ],
+   "expected": 10
+  },
+  {
+   "name": "test 3",
+   "args": [
+    "0 apples and 1 oranges",
+    3
+   ],
+   "expected": 2
+  },
+  {
+   "name": "test 4",
+   "args": [
+    "1 apples and 0 oranges",
+    3
+   ],
+   "expected": 2
+  },
+  {
+   "name": "test 5",
+   "args": [
+    "2 apples and 3 oranges",
+    100
+   ],
+   "expected": 95
+  },
+  {
+   "name": "test 6",
+   "args": [
+    "2 apples and 3 oranges",
+    5
+   ],
+   "expected": 0
+  },
+  {
+   "name": "test 7",
+   "args": [
+    "1 apples and 100 oranges",
+    120
+   ],
+   "expected": 19
+  }
+ ],
+ "reference": "\ndef fruit_distribution(s,n):\n    \"\"\"\n    In this task, you will be given a string that represents a number of apples and oranges \n    that are distributed in a basket of fruit this basket contains \n    apples, oranges, and mango fruits. Given the string that represents the total number of \n    the oranges and apples and an integer that represent the total number of the fruits \n    in the basket return the number of the mango fruits in the basket.\n    for examble:\n    fruit_distribution(\"5 apples and 6 oranges\", 19) ->19 - 5 - 6 = 8\n    fruit_distribution(\"0 apples and 1 oranges\",3) -> 3 - 0 - 1 = 2\n    fruit_distribution(\"2 apples and 3 oranges\", 100) -> 100 - 2 - 3 = 95\n    fruit_distribution(\"100 apples and 1 oranges\",120) -> 120 - 100 - 1 = 19\n    \"\"\"\n    lis = list()\n    for i in s.split(' '):\n        if i.isdigit():\n            lis.append(int(i))\n    return n - sum(lis)\n"
+}

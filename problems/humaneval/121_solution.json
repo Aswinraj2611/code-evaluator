@@ -1,0 +1,90 @@
+{
+ "title": "HumanEval/121: solution",
+ "function": "solution",
+ "timeout": 5,
+ "cases": [
+  {
+   "name": "test 1",
+   "args": [
+    [
+     5,
+     8,
+     7,
+     1
+    ]
+   ],
+   "expected": 12
+  },
+  {
+   "name": "test 2",
+   "args": [
+    [
+     3,
+     3,
+     3,
+     3,
+     3
+    ]
+   ],
+   "expected": 9
+  },
+  {
+   "name": "test 3",
+   "args": [
+    [
+     30,
+     13,
+     24,
+     321
+    ]
+   ],
+   "expected": 0
+  },
+  {
+   "name": "test 4",
+   "args": [
+    [
+     5,
+     9
+    ]
+   ],
+   "expected": 5
+  },
+  {
+   "name": "test 5",
+   "args": [
+    [
+     2,
+     4,
+     8
+    ]
+   ],
+   "expected": 0
+  },
+  {
+   "name": "test 6",
+   "args": [
+    [
+     30,
+     13,
+     23,
+     32
+    ]
+   ],
+   "expected": 23
+  },
+  {
+   "name": "test 7",
+   "args": [
+    [
+     3,
+     13,
+     2,
+     9
+    ]
+   ],
+   "expected": 3
+  }
+ ],
+ "reference": "\ndef solution(lst):\n    \"\"\"Given a non-empty list of integers, return the sum of all of the odd elements that are in even positions.\n    \n\n    Examples\n    solution([5, 8, 7, 1]) ==> 12\n    solution([3, 3, 3, 3, 3]) ==> 9\n    solution([30, 13, 24, 321]) ==>0\n    \"\"\"\n    return sum([x for idx, x in enumerate(lst) if idx%2==0 and x%2==1])\n"
+}
