@@ -1,0 +1,12 @@
+{
+  "title": "Two Sum",
+  "function": "two_sum",
+  "timeout": 2,
+  "cases": [
+    {"name": "basic", "args": [[2, 7, 11, 15], 9], "expected": [0, 1]},
+    {"name": "answer at the end", "args": [[3, 2, 4], 6], "expected": [1, 2]},
+    {"name": "same number twice", "args": [[3, 3], 6], "expected": [0, 1]},
+    {"name": "negative numbers", "args": [[-3, 4, 3, 90], 0], "expected": [0, 2]},
+    {"name": "no answer", "args": [[1, 2], 10], "expected": []}
+  ]
+}
